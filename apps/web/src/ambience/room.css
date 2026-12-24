@@ -1,0 +1,35 @@
+/* The Room, what every season shares: the lights in the windows of the city, the steam of the mug and the lamp on the mantel. A season's own motion is in room/<season>.css. */
+/* The backdrop holds its own cursor and selection, so a change of them on <body> (the panels' resize handle) is not inherited into the scene: Chrome would repaint the whole drawing, and on a large window the Harbour vanishes for a moment while it does (#487). */
+.room{cursor:default;user-select:none}
+@keyframes flick{0%,100%{opacity:1}50%{opacity:0.35}}
+@keyframes steam{0%{transform:translateY(0);opacity:0}30%{opacity:0.9}100%{transform:translateY(-26px);opacity:0}}
+.flick{animation:flick 5s ease-in-out infinite}.flick:nth-of-type(3n){animation-delay:1.3s;animation-duration:7s}.flick:nth-of-type(5n){animation-delay:2.6s}.flick:nth-of-type(7n){animation-duration:4s;animation-delay:.7s}
+/* The lamp on the mantel dips for a couple of seconds in every 17: what it lights fades, its shade darkens. */
+@keyframes lamp-dim{0%,57%,69%,100%{opacity:1}59%{opacity:.5}61%{opacity:.68}63%{opacity:.42}66%{opacity:.6}}
+@keyframes lamp-dark{0%,57%,69%,100%{opacity:0}59%{opacity:.26}61%{opacity:.16}63%{opacity:.3}66%{opacity:.2}}
+.lamp-light{animation:lamp-dim 17s linear infinite}.lamp-dark{animation:lamp-dark 17s linear infinite}
+.steam{animation:steam 3.2s ease-out infinite}.steam2{animation:steam 3.2s ease-out infinite 1.4s}
+/* The harbour at night: its moving layers (stars, the moon's path, reflections, lamps and windows, the boats). From the canvas board "Harbour at night, J". */
+@keyframes harbour-twinkle{0%,100%{opacity:1}50%{opacity:0.25}}
+@keyframes harbour-shimmer{0%,100%{opacity:0.5;transform:scaleX(1)}50%{opacity:0.85;transform:scaleX(1.15)}}
+@keyframes harbour-flame{0%,100%{opacity:0.85}40%{opacity:1}70%{opacity:0.7}}
+@keyframes harbour-flick{0%,100%{opacity:1}50%{opacity:0.45}}
+@keyframes harbour-lap{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+.harbour-star{animation:harbour-twinkle 4s ease-in-out infinite}
+.harbour-star:nth-child(3n){animation-delay:1.1s;animation-duration:5.5s}.harbour-star:nth-child(4n){animation-delay:2.3s}.harbour-star:nth-child(7n){animation-delay:0.7s;animation-duration:3.2s}
+@keyframes harbour-rock{0%,100%{transform:translate(0,0) rotate(-1.2deg)}25%{transform:translate(1.5px,2px) rotate(0deg)}50%{transform:translate(0,3.5px) rotate(1.2deg)}75%{transform:translate(-1.5px,1.5px) rotate(0deg)}}
+.harbour-rock{transform-box:fill-box;transform-origin:50% 35%;animation:harbour-rock 5.5s ease-in-out infinite}
+@keyframes harbour-sway{0%,100%{transform:translate(0,0) rotate(-1.7deg)}25%{transform:translate(1px,1.5px) rotate(0deg)}50%{transform:translate(0,2.6px) rotate(1.7deg)}75%{transform:translate(-1px,1.2px) rotate(0deg)}}
+.harbour-sway{transform-box:fill-box;transform-origin:50% 85%;animation:harbour-sway 13s ease-in-out infinite}.harbour-sway.harbour-slow{animation-duration:16s;animation-delay:-5s}
+.harbour-moonpath ellipse{transform-box:fill-box;transform-origin:50% 50%;animation:harbour-shimmer 3.4s ease-in-out infinite}
+.harbour-moonpath ellipse:nth-child(2n){animation-delay:-1.1s;animation-duration:4.1s}.harbour-moonpath ellipse:nth-child(3n){animation-delay:-2.2s}
+@keyframes harbour-glint{0%,100%{opacity:1}50%{opacity:0.35}}
+@keyframes harbour-halo{0%,100%{opacity:0.78;transform:scale(0.97)}50%{opacity:1;transform:scale(1.06)}}
+.harbour-refl>.harbour-glint{animation:harbour-glint 3.6s ease-in-out infinite}
+.harbour-glint:nth-child(2n){animation-delay:-1.8s;animation-duration:4.4s}.harbour-glint:nth-child(3n){animation-delay:-2.7s}
+.harbour-halo{transform-box:fill-box;transform-origin:center;animation:harbour-halo 7s ease-in-out infinite}
+.harbour-halo:nth-of-type(2n){animation-delay:-2.6s;animation-duration:9s}.harbour-halo:nth-of-type(3n){animation-delay:-4.4s}
+.harbour-flame{animation:harbour-flame 1.6s ease-in-out infinite}
+.harbour-flick{animation:harbour-flick 6s ease-in-out infinite}.harbour-flick:nth-of-type(3n){animation-delay:1.7s;animation-duration:8s}.harbour-flick:nth-of-type(5n){animation-delay:3.1s}
+.harbour-lap{animation:harbour-lap 7s ease-in-out infinite}.harbour-lap:nth-child(2n){animation-delay:-2.5s;animation-duration:9s}.harbour-lap:nth-child(3n){animation-delay:-4s}
+@media (prefers-reduced-motion: reduce){.room *{animation:none !important}}

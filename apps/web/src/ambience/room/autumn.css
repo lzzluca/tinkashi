@@ -1,0 +1,12 @@
+/* The Room in Autumn: a still haze in the sky, rain on the glass, a drop running down it now and then, and leaves falling past it. From the canvas board "Room, Autumn". */
+@keyframes autumn-drop{0%{transform:translateY(-30px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(110px);opacity:0}}
+@keyframes autumn-slide{0%{transform:translateY(0)}100%{transform:translateY(16px)}}
+/* a leaf is drawn above the window and falls through it: with no motion it rests out of sight */
+@keyframes autumn-leaf{0%{transform:translate(0,0) rotate(0deg);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translate(-140px,700px) rotate(720deg);opacity:0}}
+.autumn-rain line{animation:autumn-drop 1.5s linear infinite}
+.autumn-rain line:nth-child(2n){animation-delay:-.4s}.autumn-rain line:nth-child(3n){animation-delay:-.9s}.autumn-rain line:nth-child(5n){animation-delay:-1.2s}.autumn-rain line:nth-child(7n){animation-duration:1.9s}
+.autumn-rain ellipse{animation:autumn-slide 9s linear infinite alternate}.autumn-rain ellipse:nth-child(3n){animation-duration:13s}
+.autumn-leaf{animation:autumn-leaf 11s linear infinite}
+/* a drop waits where it is drawn for most of its time, then runs down the glass and is gone */
+@keyframes autumn-run{0%{transform:translate(0,0);opacity:0}3%{opacity:1}78%{transform:translate(0,0)}84%{transform:translate(2px,50px)}90%{transform:translate(-1px,150px)}96%{transform:translate(1px,300px);opacity:1}100%{transform:translate(1px,340px);opacity:0}}
+.autumn-run{animation:autumn-run 17s ease-in infinite}

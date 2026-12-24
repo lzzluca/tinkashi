@@ -1,0 +1,43 @@
+{
+  "name": "@ink/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run && tsx src/lib/bookFiles.test.ts",
+    "ink:board": "tsx scripts/ink-board.ts"
+  },
+  "dependencies": {
+    "@ink/shared": "workspace:*",
+    "docx": "^9.15.3",
+    "fflate": "^0.8.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "textarea-caret": "^3.1.0",
+    "unist-util-visit": "^5.2.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.6",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.8",
+    "@types/mdast": "^4.0.4",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "@types/textarea-caret": "^3.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^26.1.0",
+    "marked": "^18.3.0",
+    "tailwindcss": "^4.0.6",
+    "tsx": "^4.23.12",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "vitest": "^3.2.7"
+  }
+}

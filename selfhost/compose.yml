@@ -1,0 +1,44 @@
+# Tinkashi on your own machine (issue #573). Beside this file, a .env made
+# from env.example, then:
+#
+#   docker compose up -d
+#
+# and open http://localhost:8080. Your data is in the volume `db`.
+name: tinkashi
+
+services:
+  tinkashi:
+    image: ghcr.io/lzzluca/tinkashi:${TINKASHI_VERSION:-latest}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://tinkashi:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/tinkashi
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      LLM_MASTER_KEY: ${LLM_MASTER_KEY:?set LLM_MASTER_KEY in .env}
+      # The address you open Tinkashi at.
+      WEB_ORIGIN: ${TINKASHI_URL:-http://localhost:8080}
+    ports:
+      # This machine only: the app is plain HTTP here. To reach it from other
+      # devices, put a reverse proxy with HTTPS in front of it (Caddy,
+      # Traefik, ...); passwords and provider keys must not travel in clear.
+      - "127.0.0.1:8080:4000"
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tinkashi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: tinkashi
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "tinkashi", "-d", "tinkashi"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  db:

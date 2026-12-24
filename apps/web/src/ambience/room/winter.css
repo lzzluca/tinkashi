@@ -1,0 +1,18 @@
+/* The Room in Winter: snow on three planes and a few windows of the city switching on and off. From the canvas board "Room, Winter". */
+@keyframes winter-snowfall{from{transform:translateY(0)}to{transform:translateY(600px)}}
+.winter-snow-far{animation:winter-snowfall 26s linear infinite}.winter-snow-mid{animation:winter-snowfall 17s linear infinite}.winter-snow-near{animation:winter-snowfall 11s linear infinite}
+@keyframes winter-window-a{0%,47%{opacity:0.9}48%,97%{opacity:0}98%,100%{opacity:0.9}}
+@keyframes winter-window-b{0%,76%{opacity:0.9}77%,95%{opacity:0}96%,100%{opacity:0.9}}
+@keyframes winter-window-c{0%,70%{opacity:0}71%,94%{opacity:0.9}95%,100%{opacity:0}}
+.winter-window-a{animation:winter-window-a 100s linear infinite}.winter-window-b{animation:winter-window-b 100s linear infinite}.winter-window-c{animation:winter-window-c 100s linear infinite}
+/* The fireplace, lit: flames, sparks, and the fire's light on the room. From the board "Room, Winter, the fireplace". */
+@keyframes winter-flame{0%,100%{transform:scale(1,1) skewX(0deg)}25%{transform:scale(0.96,1.07) skewX(-2deg)}50%{transform:scale(1.04,0.94) skewX(1.5deg)}75%{transform:scale(0.98,1.05) skewX(2deg)}}
+@keyframes winter-glow{0%,100%{opacity:1}30%{opacity:0.82}55%{opacity:0.94}80%{opacity:0.78}}
+@keyframes winter-spark{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(-10px,-44px);opacity:0}}
+.winter-flame{transform-box:fill-box;transform-origin:50% 100%;animation:winter-flame 1.9s ease-in-out infinite}
+.winter-flame-b{transform-box:fill-box;transform-origin:50% 100%;animation:winter-flame 1.3s ease-in-out infinite -0.5s}
+.winter-fire-glow{animation:winter-glow 3.1s ease-in-out infinite}
+.winter-spark{animation:winter-spark 3.4s ease-out infinite}.winter-spark:nth-of-type(2n){animation-delay:-1.2s;animation-duration:4.2s}.winter-spark:nth-of-type(3n){animation-delay:-2.3s;animation-duration:2.8s}
+.winter-flame-c{transform-box:fill-box;transform-origin:50% 100%;animation:winter-flame 2.7s ease-in-out infinite -0.9s}
+@keyframes winter-ember{0%,100%{opacity:0.9}40%{opacity:0.5}70%{opacity:0.8}}
+.winter-ember{animation:winter-ember 2.2s ease-in-out infinite}.winter-ember-b{animation-duration:3.1s;animation-delay:-1.3s}

@@ -1,0 +1,11 @@
+/* The Harbour in Autumn: clouds travelling over the moon, leaves falling, mist drifting on the water. From the canvas board "Harbour, Autumn". */
+/* the clouds are drawn twice, a window apart: one of the two is always in the sky */
+@keyframes harbour-autumn-cloud{from{transform:translateX(0)}to{transform:translateX(1440px)}}
+.harbour-autumn-cloud{animation:harbour-autumn-cloud 300s linear infinite}.harbour-autumn-cloud.harbour-autumn-near{animation-duration:210s}
+/* a leaf is drawn above the window: with no motion it rests out of sight */
+@keyframes harbour-autumn-leaf{0%{transform:translate(0,0) rotate(0deg);opacity:0}6%{opacity:1}94%{opacity:1}100%{transform:translate(-110px,940px) rotate(300deg);opacity:0}}
+.harbour-autumn-leaf{animation:harbour-autumn-leaf 40s linear infinite}
+@keyframes harbour-autumn-mist{from{transform:translateX(0)}to{transform:translateX(120px)}}
+.harbour-autumn-mist{animation:harbour-autumn-mist 60s ease-in-out infinite alternate}
+/* the two nearest trees' reflection twinkles like a lamp's, slower */
+#harbour-autumn-treerefl>rect{animation:harbour-glint 4.4s ease-in-out infinite}#harbour-autumn-treerefl>rect:nth-child(2n){animation-delay:-2.2s;animation-duration:5.2s}#harbour-autumn-treerefl>rect:nth-child(3n){animation-delay:-3.1s}

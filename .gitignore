@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# what each `pnpm eval` run answered, kept to read a failure afterwards
+.eval-runs/
+
+# vim swap files
+.*.sw[a-p]

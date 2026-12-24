@@ -1,0 +1,177 @@
+/* The guide page (apps/web/guide/): one column of prose on the app's tokens, Autumn or plain after the ambience (index.css). */
+html { scroll-behavior: smooth; }
+body.guide,
+:root[data-ambience="room"] body.guide,
+:root[data-ambience="xmas"] body.guide,
+:root[data-ambience="harbour"] body.guide {
+  /* no room behind this page: the canvas is its background */
+  background: var(--canvas);
+  font-size: 16px;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.guide-text { max-width: 680px; margin: 0 auto; padding: 40px 16px 120px; position: relative; z-index: 2; }
+.guide-text h1 { font-family: var(--prose-font); font-weight: 600; font-size: 44px; line-height: 1.1; margin: 0 0 12px; text-wrap: balance; }
+.guide-text h1 + p { color: var(--ink-muted); }
+.guide-text h2 {
+  font-family: var(--prose-font); font-weight: 600; font-size: 26px; line-height: 1.2; text-wrap: balance;
+  margin: 72px 0 14px; padding-top: 14px; border-top: 1px solid var(--hairline);
+  position: relative;
+}
+.guide-text h2 .t { position: relative; z-index: 1; }
+.guide-text p { margin: 16px 0; }
+.guide-text p, .guide-text li { max-width: 65ch; }
+.guide-text ol, .guide-text ul { padding-left: 22px; margin: 16px 0; }
+.guide-text ol { list-style: decimal; }
+.guide-text ul { list-style: disc; }
+.guide-text li { margin: 6px 0; }
+.guide-text strong { font-weight: 650; }
+.guide-text code { background: var(--surface); border-radius: 4px; padding: 1px 5px; font-size: 0.92em; }
+.guide-text a { color: var(--primary); text-decoration: underline; }
+.guide-text a:hover { color: var(--primary-hover); }
+.guide-text blockquote { border: 1px solid var(--hairline); border-left: 3px solid var(--primary); border-radius: 6px; padding: 10px 14px; background: var(--surface); }
+.guide-text blockquote p { margin: 0; }
+.guide-text pre { background: var(--surface); border-radius: 6px; padding: 10px 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+.guide-text pre code { background: none; padding: 0; }
+/* A screenshot, or the demo, is wider than the column of text, so the app in it can be read: as wide as the window allows, up to 1100px, centred on the column. */
+.guide-text p:has(> img:only-child) { max-width: none; }
+.guide-text :is(img, video) { display: block; width: min(1100px, calc(100vw - 32px)); max-width: none; height: auto; aspect-ratio: 20 / 11; position: relative; left: 50%; transform: translateX(-50%); margin: 24px 0; border-radius: 10px; box-shadow: 0 8px 30px rgb(0 0 0 / 0.25); }
+.guide-text video { aspect-ratio: 1600 / 1002; background: #000; }
+/* the table of contents, made at build from the sections (render.ts) */
+.guide-text .contents ol { list-style: none; padding-left: 0; columns: 2; column-gap: 32px; }
+.guide-text .contents li { margin: 4px 0; break-inside: avoid; }
+/* ---------- the guide's pages (pages.ts): guide-sidebar, and guide-steps for Get started ---------- */
+
+/* the bar at the top of every page */
+.site-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 5; height: 64px; box-sizing: border-box; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--hairline); background: color-mix(in srgb, var(--canvas) 94%, transparent); font-size: 14px; }
+body.guide:has(.site-bar) { padding-top: 64px; }
+.site-name { display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-family: var(--prose-font); font-size: 20px; font-weight: 700; }
+.site-name svg { flex-shrink: 0; }
+.site-name span { font-family: "Inter", system-ui, sans-serif; font-size: 13px; font-weight: 400; color: var(--ink-muted); }
+.site-bar nav { display: flex; align-items: center; gap: 24px; }
+.site-bar nav a { color: var(--ink-muted); text-decoration: none; padding: 10px 0; }
+.site-donate { display: inline-flex; align-items: center; gap: 6px; }
+.site-bar nav a:hover, .site-bar nav a[aria-current="page"] { color: var(--ink); }
+.site-bar nav a[aria-current="page"] { font-weight: 600; }
+.site-bar nav a.site-open { color: var(--on-primary); background: var(--primary); border-radius: 8px; padding: 8px 14px; font-weight: 600; }
+.site-bar nav a.site-open:hover { background: var(--primary-hover); color: var(--on-primary); }
+@media (max-width: 760px) {
+  .site-bar { padding: 0 16px; }
+  .site-bar nav { gap: 14px; }
+  .site-bar nav a:not(.site-open):not([aria-current]) { display: none; }
+}
+
+/* the sidebar (guide-sidebar): the sections in groups; above the text on a narrow window, fixed at the left on a wide one */
+.guide-nav { position: relative; z-index: 3; padding: 20px 16px 0; font-size: 14px; line-height: 1.4; }
+.guide-nav ol { list-style: none; margin: 0; padding: 0; }
+.guide-nav > ol { display: flex; flex-direction: column; gap: 18px; }
+.guide-nav-group { display: block; padding: 0 10px 6px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+.guide-nav a { color: var(--ink-muted); text-decoration: none; display: block; padding: 6px 10px; border-radius: 6px; }
+.guide-nav a:hover { color: var(--ink); background: var(--surface); }
+.guide-nav a[aria-current="page"] { color: var(--ink); background: var(--surface); font-weight: 600; }
+@media (min-width: 1100px) {
+  body.guide:has(.guide-nav) { padding-left: 270px; }
+  .guide-nav { position: fixed; top: 64px; left: 0; bottom: 0; width: 270px; box-sizing: border-box; overflow-y: auto; padding: 28px 18px; border-right: 1px solid var(--hairline); background: var(--canvas); }
+  body.guide:has(.guide-nav) .guide-text :is(img, video) { width: min(1100px, calc(100vw - 302px)); }
+}
+
+/* above a section: where it sits; under it, the sections before and after */
+.guide-text .guide-crumb { margin: 0 0 -8px; font-size: 13px; color: var(--ink-muted); }
+.guide-text .guide-crumb a { color: var(--ink-muted); text-decoration: none; }
+.guide-text .guide-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
+.guide-text .guide-pager a { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--hairline); text-decoration: none; }
+.guide-text .guide-pager a:hover { background: var(--surface); }
+.guide-text .guide-pager a[rel="next"] { align-items: flex-end; text-align: right; grid-column: 2; }
+.guide-text .guide-pager .k { font-size: 13px; color: var(--ink-muted); }
+.guide-text .guide-pager .t { font-weight: 600; color: var(--ink); }
+
+/* the steps (Get started): numbered, a line from each to the next, a card a section */
+body.guide-steps.guide-index .guide-text { max-width: 1000px; }
+.guide-text ol.guide-steps { list-style: none; padding: 0; margin: 40px 0 0; }
+.guide-text .guide-steps > li { position: relative; max-width: none; margin: 0; padding-bottom: 44px; display: grid; grid-template-columns: 52px 1fr; gap: 24px; }
+.guide-text .guide-steps > li:not(:last-child)::before { content: ""; position: absolute; left: 25px; top: 58px; bottom: 6px; width: 2px; background: var(--hairline); }
+.guide-text .guide-steps .n { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--primary); background: var(--surface); color: var(--primary); font-family: var(--prose-font); font-size: 22px; font-weight: 700; }
+.guide-text .guide-step-label { margin: 14px 0 14px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+.guide-text .guide-cards { display: grid; gap: 16px; }
+.guide-text .guide-cards-2 { grid-template-columns: 1fr 1fr; }
+.guide-text a.guide-card { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 14px; border: 1px solid var(--hairline); background: var(--surface); text-decoration: none; }
+.guide-text a.guide-card:hover { border-color: var(--primary); }
+.guide-text .guide-card .t { font-family: var(--prose-font); font-size: 20px; font-weight: 700; color: var(--ink); }
+.guide-text .guide-card .d { font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+@media (max-width: 640px) {
+  .guide-text .guide-cards-2 { grid-template-columns: 1fr; }
+  .guide-text .guide-steps > li { grid-template-columns: 40px 1fr; gap: 14px; }
+  .guide-text .guide-steps .n { width: 40px; height: 40px; font-size: 18px; }
+  .guide-text .guide-steps > li:not(:last-child)::before { left: 19px; top: 46px; }
+}
+
+/* an example request: what the reader could type to Ink */
+.guide-text .say { font-style: normal; color: color-mix(in srgb, var(--primary) 45%, var(--ink)); }
+
+@media (max-width: 480px) {
+  .guide-text h1 { font-size: 34px; }
+  .guide-text h2 { font-size: 22px; }
+}
+
+/* ---------- motion (src/guide/main.tsx starts it; under reduced motion it starts nothing) ---------- */
+
+/* a blot of ink behind each section heading: there at rest, and splashed in when the script runs */
+.guide-text { --blot: #2b2a45; --blot-alpha: 0.14; }
+:root[data-ambience="room"] .guide-text,
+:root[data-ambience="xmas"] .guide-text,
+:root[data-ambience="harbour"] .guide-text { --blot: #7f7ad9; --blot-alpha: 0.34; }
+.guide-text h2::before {
+  content: ""; position: absolute; left: -14px; top: 12px; width: 150px; height: 46px; z-index: 0;
+  background: var(--blot); opacity: var(--blot-alpha);
+  border-radius: 58% 42% 63% 37% / 45% 60% 40% 55%;
+  box-shadow: 166px 8px 0 -17px var(--blot), 186px 26px 0 -20px var(--blot), -8px 40px 0 -19px var(--blot);
+}
+.guide-blots .guide-text h2::before { opacity: 0; transform: scale(0.2); }
+.guide-blots .guide-text h2.in::before { animation: guide-splat 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) forwards; }
+@keyframes guide-splat { from { opacity: 0; transform: scale(0.2); } to { opacity: var(--blot-alpha); transform: scale(1); } }
+
+/* Ink sits on a section heading, at its right end, and hops in along it */
+.guide-ink { position: absolute; right: 6px; bottom: 100%; margin-bottom: -5px; z-index: 2; pointer-events: none; line-height: 0; }
+.guide-ink.walk { animation: guide-across 2.6s linear both; }
+.guide-ink.walk .guide-hop { animation: guide-hop 0.325s ease-in-out 8; transform-origin: 50% 100%; }
+@keyframes guide-across { from { transform: translateX(calc(-1 * var(--run))); } to { transform: translateX(0); } }
+@keyframes guide-hop { 0%, 100% { transform: translateY(0) scale(1.04, 0.96); } 50% { transform: translateY(-13px) scale(0.97, 1.05); } }
+
+/* an example being typed: the rest of its text keeps its place, unseen */
+.guide-rest { visibility: hidden; }
+.say.typing .guide-typed { animation: guide-caret 0.7s steps(1) infinite; }
+@keyframes guide-caret { 0%, 100% { box-shadow: 2px 0 0 var(--primary); } 50% { box-shadow: none; } }
+
+/* Autumn's leaves, over the whole page; no one can click them */
+.guide-stage { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
+.guide-leaf { position: absolute; top: 0; left: 0; width: var(--w); height: var(--w); }
+.guide-leaf::before {
+  content: ""; display: block; width: 100%; height: 100%; border-radius: 0 100% 0 100%;
+  background: linear-gradient(to top right, transparent 46%, rgba(0, 0, 0, 0.28) 46% 54%, transparent 54%), var(--leaf);
+}
+/* the colours of the room's leaves (ambience/room/Autumn.tsx) */
+.guide-leaf.c0 { --leaf: #e8a23c; }
+.guide-leaf.c1 { --leaf: #d97a35; }
+.guide-leaf.c2 { --leaf: #c9622c; }
+.guide-leaf.c3 { --leaf: #b4502a; }
+.guide-leaf.falling { animation: guide-fall var(--d) linear forwards; }
+.guide-leaf.falling::before { animation: guide-sway 2.8s ease-in-out infinite alternate; }
+@keyframes guide-fall {
+  from { transform: translate(var(--x0), var(--y0)) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.85; }
+  92% { opacity: 0.85; }
+  to { transform: translate(var(--x1), var(--y1)) rotate(var(--r)); opacity: 0; }
+}
+@keyframes guide-sway { from { transform: translateX(-16px) rotate(-18deg); } to { transform: translateX(16px) rotate(18deg); } }
+.guide-leaf.landing { animation: guide-land 4.4s ease-in-out forwards; }
+@keyframes guide-land {
+  0% { transform: translate(calc(var(--x) - 90px), calc(var(--y) - 260px)) rotate(-70deg); opacity: 0; }
+  10% { opacity: 1; }
+  28% { transform: translate(var(--x), var(--y)) rotate(82deg); }
+  32% { transform: translate(var(--x), var(--y)) rotate(90deg); }
+  74% { transform: translate(var(--x), var(--y)) rotate(90deg); opacity: 1; }
+  80% { transform: translate(calc(var(--x) + 8px), calc(var(--y) - 6px)) rotate(110deg); }
+  100% { transform: translate(calc(var(--x) + 330px), calc(var(--y) - 90px)) rotate(420deg); opacity: 0; }
+}

@@ -1,0 +1,12 @@
+/* The Room in Spring: short creamy clouds crossing and petals falling slowly. From the canvas board "Room, Spring". */
+@keyframes spring-petal{0%{transform:translate(0,-40px) rotate(0deg);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translate(-90px,660px) rotate(300deg);opacity:0}}
+.spring-petal{animation:spring-petal 24s linear infinite}
+/* a pair of clouds is drawn twice, a window apart: one of the two is always in the glass */
+@keyframes spring-cloud{from{transform:translateX(0)}to{transform:translateX(1250px)}}
+.spring-cloud{animation:spring-cloud 180s linear infinite}
+/* a flower on the sill stands still most of the time, then nods once on its stem and settles */
+@keyframes spring-nod{0%,64%,100%{transform:rotate(0deg)}72%{transform:rotate(3deg)}80%{transform:rotate(-2.2deg)}88%{transform:rotate(1.2deg)}95%{transform:rotate(-0.4deg)}}
+.spring-nod{transform-box:fill-box;transform-origin:50% 100%;animation:spring-nod 11s ease-in-out infinite}
+/* a butterfly crosses the lawn now and then (#470): out of sight most of its cycle, its wings beating */
+@keyframes spring-butterfly{0%,56%{opacity:0;transform:translate(-90px,24px)}59%{opacity:1;transform:translate(-90px,24px)}66%{transform:translate(-10px,-26px)}73%{transform:translate(70px,12px)}80%{transform:translate(160px,-34px)}87%{transform:translate(250px,6px)}93%{opacity:1;transform:translate(330px,-20px)}96%,100%{opacity:0;transform:translate(340px,-22px)}}.spring-butterfly{animation:spring-butterfly 46s ease-in-out infinite}
+@keyframes spring-wing{0%,100%{transform:scaleX(1)}50%{transform:scaleX(0.25)}}.spring-wing{transform-box:fill-box;transform-origin:100% 50%;animation:spring-wing .3s ease-in-out infinite}.spring-wing-r{transform-origin:0% 50%}

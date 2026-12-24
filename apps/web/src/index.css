@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Todoist-style palette */
+  --canvas: #ffffff;
+  --surface: #f7f5f2;
+  --ink: #25221e;
+  --ink-muted: #97938c;
+  --hairline: #dedede;
+  --surface-peach: #ffb399;
+  --primary: #e34432;
+  --primary-hover: #ee5244;
+  --success: #4c7a45;
+  --error: #cf3520;
+  /* text on a primary button */
+  --on-primary: #ffffff;
+  /* a field on a card */
+  --field: rgba(255, 255, 255, 0.6);
+  /* the alpha of the category washes */
+  --tint: 0.08;
+  /* the three columns: their surface, corners, blur and the gap between them (the room shows in the gap) */
+  --panel: var(--surface);
+  --panel-radius: 0px;
+  --panel-blur: 0px;
+  --panel-gap: 0px;
+  /* the centre column: a surface, or nothing so the cards float over the room */
+  --centre: var(--canvas);
+  /* a veil on the scene behind the centre column, where reading needs it */
+  --centre-veil: none;
+  /* a card of the timeline, under its category wash */
+  --card: #ffffff;
+  /* the reading column and the text sections: a denser panel, text is never read on the image */
+  --panel-prose: var(--canvas);
+  /* the reading column (a scene, the plot, the notes): the room shows beside it */
+  --prose-width: none;
+  --panel-edge: transparent;
+  --mark: rgba(255, 221, 87, 0.55);
+  /* the scene text as the reader set it (Settings → Reading); the export never sees these */
+  --prose-size: 15px;
+  --prose-font: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+:root[data-prose-size="small"] { --prose-size: 14px; }
+:root[data-prose-size="large"] { --prose-size: 17px; }
+:root[data-prose-font="sans"] { --prose-font: "Inter", system-ui, -apple-system, sans-serif; }
+
+/* Autumn at dusk (docs/proposals-pitches/28-vibe.md, board "Autumn tokens"): warm dark, the UI veiled over the room. */
+:root[data-ambience="room"] {
+  --canvas: #1d1411;
+  --surface: #2a1d17;
+  --ink: #f2e6d8;
+  --ink-muted: #b59e8a;
+  --hairline: #46332a;
+  --surface-peach: #5a3a24;
+  --primary: #e0733a;
+  --primary-hover: #ec8449;
+  --success: #8fb36b;
+  --error: #e2614a;
+  --on-primary: #1d1411;
+  --field: rgba(0, 0, 0, 0.25);
+  --tint: 0.14;
+  --panel: rgba(32, 20, 15, 0.6);
+  --panel-radius: 14px;
+  --panel-blur: 10px;
+  --panel-gap: 16px;
+  --centre: transparent;
+  --centre-veil: none;
+  --card: rgba(32, 20, 15, 0.85);
+  --panel-prose: rgba(32, 20, 15, 0.76);
+  --prose-width: 720px;
+  --panel-edge: rgba(255, 214, 170, 0.08);
+  --mark: rgba(255, 196, 70, 0.32);
+  color-scheme: dark;
+}
+
+/* The harbour at night (docs/proposals-pitches/28-vibe.md, board "Timeline in the harbour"): cool dark, the UI veiled over the room. */
+/* Xmas, a terrace by a lake at night, is as dark and as bright in places: it takes the same tokens. */
+:root[data-ambience="xmas"],
+:root[data-ambience="harbour"] {
+  --canvas: #12162f;
+  --surface: #1b2045;
+  --ink: #f1ead9;
+  --ink-muted: #cfc6b4;
+  --hairline: #343a66;
+  --surface-peach: #2f356b;
+  --primary: #f2b25f;
+  --primary-hover: #f8c57f;
+  --success: #7fc8a0;
+  --error: #ff7b6e;
+  --on-primary: #12162f;
+  --field: rgba(0, 0, 0, 0.25);
+  --tint: 0.14;
+  --panel: rgba(16, 20, 44, 0.6);
+  --panel-radius: 14px;
+  --panel-blur: 10px;
+  --panel-gap: 16px;
+  --centre: transparent;
+  --centre-veil: linear-gradient(to right, transparent, rgba(10, 13, 32, 0.42) 48px, rgba(10, 13, 32, 0.42) calc(100% - 48px), transparent);
+  --card: rgba(16, 20, 44, 0.86);
+  --panel-prose: rgba(16, 20, 44, 0.76);
+  --prose-width: 720px;
+  --panel-edge: rgba(190, 200, 255, 0.1);
+  --mark: rgba(255, 196, 70, 0.32);
+  color-scheme: dark;
+}
+
+/* Xmas has white snow behind its side panels, where the Harbour has sky: a panel is more opaque, for the muted text to read on it */
+:root[data-ambience="xmas"] {
+  --panel: rgba(16, 20, 44, 0.76);
+}
+
+/* a column of the app; in a layer so utilities (rounded-none…) win over it */
+/* A button that can be pressed says so under the mouse: Tailwind v4 leaves a button the default cursor. In the base
+   layer, so that a utility on one button (cursor-grab) still wins. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .panel {
+    background: var(--panel);
+    border-radius: var(--panel-radius);
+    backdrop-filter: blur(var(--panel-blur));
+    border: 1px solid var(--hairline);
+  }
+
+  .panel-prose {
+    background: var(--panel-prose);
+    border-radius: var(--panel-radius);
+    backdrop-filter: blur(var(--panel-blur));
+  }
+
+  /* a chapter's heading row in the timeline: with no ambience, a hairline under it */
+  .chapter-strip {
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 4px;
+  }
+
+  /* over a room it has no ground of its own: a veiled strip, the panel's colour and blur */
+  :root[data-ambience]:not([data-ambience="none"]) .chapter-strip {
+    padding: 2px 12px;
+    border: 1px solid var(--panel-edge);
+    border-radius: 10px;
+    background: var(--panel);
+    backdrop-filter: blur(var(--panel-blur));
+  }
+
+  /* the harbour is bright where the timeline is (the moon, the lit windows): there the strip is as opaque as a card */
+  :root[data-ambience="xmas"] .chapter-strip,
+  :root[data-ambience="harbour"] .chapter-strip {
+    background: var(--card);
+  }
+}
+
+/* the tab is hidden: nothing moves */
+.paused * {
+  animation-play-state: paused !important;
+}
+
+body {
+  margin: 0;
+  font-weight: 475;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+/* the ambience's room sits behind everything: the page itself is transparent */
+:root[data-ambience="room"] body,
+:root[data-ambience="xmas"] body,
+:root[data-ambience="harbour"] body {
+  background: transparent;
+}
+
+/* ProseMirror editor surface */
+.ProseMirror {
+  outline: none;
+  min-height: 100%;
+  padding: 2rem 3rem;
+  font-size: 1.075rem;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--ink-muted);
+  pointer-events: none;
+  height: 0;
+}
+
+/* Where the keyboard is: one outline for every control. Unlayered and last, so it wins over the
+   fields' outline-none. It is the one mark of the focus: a field does not change its border colour as well (issue #325). */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

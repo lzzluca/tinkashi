@@ -1,0 +1,37 @@
+/* Xmas, a terrace by a lake at night: what moves (stars, lights, flames, smoke, the aurora, steam, sparkles, snow, baubles, water). From the canvas board "ChristmasTerrace8". */
+@keyframes xmas-twinkle{0%,100%{opacity:1}50%{opacity:0.2}}
+@keyframes xmas-flicker{0%,100%{transform:scale(1,1) skewX(0deg)}30%{transform:scale(0.88,1.14) skewX(-3deg)}65%{transform:scale(1.08,0.9) skewX(2.5deg)}}
+@keyframes xmas-glow{0%,100%{opacity:1}35%{opacity:0.72}60%{opacity:0.92}85%{opacity:0.68}}
+@keyframes xmas-puff{0%{transform:translate(0,0) scale(0.45);opacity:0}15%{opacity:0.6}100%{transform:translate(64px,-168px) scale(2.3);opacity:0}}
+/* the aurora is images: the whole curtain sways, its filaments fade and shift in two sets, and the lit base of five stretches of it comes and goes in turn */
+@keyframes xmas-sway{0%,100%{transform:translate(-10px,-9px) scaleY(0.93) skewX(-2.6deg)}50%{transform:translate(10px,9px) scaleY(1.09) skewX(2.6deg)}}
+@keyframes xmas-shimmer{0%,100%{opacity:1;transform:translateX(-9px)}50%{opacity:0.12;transform:translateX(9px)}}
+@keyframes xmas-travel{0%,45%,100%{opacity:0}22%{opacity:1}}
+@keyframes xmas-steam{0%{transform:translateY(10px);opacity:0}35%{opacity:0.55}100%{transform:translateY(-26px);opacity:0}}
+@keyframes xmas-spark{0%,100%{transform:scale(0.25);opacity:0.15}50%{transform:scale(1);opacity:1}}
+@keyframes xmas-fall-a{0%{transform:translate(0,0)}100%{transform:translate(-22px,900px)}}
+@keyframes xmas-fall-b{0%{transform:translate(0,0)}100%{transform:translate(12px,900px)}}
+@keyframes xmas-fall-c{0%{transform:translate(0,0)}100%{transform:translate(40px,900px)}}
+@keyframes xmas-pane{0%,100%{opacity:1}45%{opacity:0.78}70%{opacity:0.95}}
+.xmas-star{animation:xmas-twinkle 4.2s ease-in-out infinite}.xmas-star:nth-of-type(3n){animation-delay:-1.4s;animation-duration:5.6s}.xmas-star:nth-of-type(5n){animation-delay:-2.8s}
+.xmas-light{animation:xmas-twinkle 2.6s ease-in-out infinite}.xmas-light:not(.xmas-treelight):nth-of-type(2n){animation-delay:-0.9s}.xmas-light:not(.xmas-treelight):nth-of-type(3n){animation-delay:-1.8s;animation-duration:3.7s}
+.xmas-flame{transform-box:fill-box;transform-origin:50% 100%;animation:xmas-flicker 1.5s ease-in-out infinite}
+.xmas-flame-glow{animation:xmas-glow 2.9s ease-in-out infinite}
+@keyframes xmas-starglow{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.xmas-starglow{transform-box:fill-box;transform-origin:50% 50%;animation:xmas-starglow 7s ease-in-out infinite}
+.xmas-window{animation:xmas-pane 5.3s ease-in-out infinite}
+.xmas-puff{transform-box:fill-box;transform-origin:50% 50%;animation:xmas-puff 6s linear infinite}
+.xmas-aurora{transform-box:fill-box;transform-origin:50% 50%;animation:xmas-sway 12s ease-in-out infinite}
+.xmas-rays{animation:xmas-shimmer 6s ease-in-out infinite}.xmas-rays-b{animation-duration:9s;animation-delay:-4s;animation-direction:reverse}
+.xmas-travel{opacity:0;animation:xmas-travel 12s ease-in-out infinite}
+.xmas-steam{animation:xmas-steam 5s ease-out infinite}
+.xmas-spark{transform-box:fill-box;transform-origin:50% 50%;animation:xmas-spark 3.2s ease-in-out infinite}
+.xmas-ripple{animation:xmas-twinkle 3.6s ease-in-out infinite}.xmas-ripple:nth-of-type(2n){animation-delay:-1.8s}
+.xmas-snow-a{animation:xmas-fall-a 30s linear infinite}.xmas-snow-b{animation:xmas-fall-b 30s linear infinite}.xmas-snow-c{animation:xmas-fall-c 30s linear infinite}
+@keyframes xmas-water{0%,100%{transform:translateX(0) scaleX(1)}50%{transform:translateX(14px) scaleX(0.7)}}
+.xmas-water{transform-box:fill-box;transform-origin:50% 50%;animation:xmas-water 7s ease-in-out infinite}
+@keyframes xmas-swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+/* a tree light stays lit most of its cycle and goes out for a moment, each on its own clock */
+@keyframes xmas-blink{0%,55%,100%{opacity:1}70%,85%{opacity:0.08}}
+.xmas-light.xmas-treelight{animation-name:xmas-blink}
+.xmas-bauble{transform-box:fill-box;transform-origin:50% 0;animation:xmas-swing 2.8s ease-in-out infinite}

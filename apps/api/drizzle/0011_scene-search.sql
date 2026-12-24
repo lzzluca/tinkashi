@@ -1,0 +1,1 @@
+CREATE INDEX "scene_search_idx" ON "scene" USING gin (to_tsvector('simple', "title" || ' ' || "content"));

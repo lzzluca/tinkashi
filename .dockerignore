@@ -1,0 +1,11 @@
+# Nothing of a developer's machine goes into the image: no env file, no build, no dependency.
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/dist
+**/.eval-runs
+.git
+.agents
+.claude
+skills-lock.json

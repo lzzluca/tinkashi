@@ -1,0 +1,24 @@
+{
+  "name": "ink",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-assisted writing app: the user directs, the AI writes",
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" run dev",
+    "api:test": "pnpm --filter @ink/api dev:test",
+    "build": "pnpm --filter \"./apps/*\" run build",
+    "typecheck": "pnpm --filter \"./apps/*\" --filter \"./packages/*\" run typecheck",
+    "db:generate": "pnpm --filter @ink/api db:generate",
+    "db:migrate": "pnpm --filter @ink/api db:migrate",
+    "db:seed": "pnpm --filter @ink/api db:seed",
+    "db:seed:test": "pnpm --filter @ink/api db:seed:test",
+    "db:fixtures": "pnpm --filter @ink/api db:fixtures",
+    "agent:turn": "./scripts/agent-conversation.sh",
+    "eval": "pnpm --filter @ink/api eval",
+    "lint:sh": "command -v shellcheck >/dev/null || { echo 'shellcheck is not installed: sudo apt install shellcheck' >&2; exit 1; }; shellcheck -x deploy/*.sh scripts/*.sh scripts/lib/*.sh",
+    "test": "pnpm --filter \"./apps/*\" run test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

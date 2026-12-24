@@ -1,0 +1,6 @@
+/* The Harbour in Winter: snow on three planes and smoke from the two chimneys. From the canvas board "Harbour, Winter". */
+@keyframes harbour-winter-snow{from{transform:translateY(0)}to{transform:translateY(900px)}}
+.harbour-winter-snow-far{animation:harbour-winter-snow 34s linear infinite}.harbour-winter-snow-mid{animation:harbour-winter-snow 23s linear infinite}.harbour-winter-snow-near{animation:harbour-winter-snow 15s linear infinite}
+/* a puff is there only while it rises: with no motion the chimneys do not smoke */
+@keyframes harbour-winter-smoke{0%{transform:translate(0,0) scale(0.45);opacity:0}15%{opacity:0.6}100%{transform:translate(34px,-86px) scale(1.5);opacity:0}}
+.harbour-winter-smoke{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:harbour-winter-smoke 9s ease-out infinite}

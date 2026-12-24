@@ -1,0 +1,20 @@
+/* The Room in Summer: the sun's glow breathing, gulls crossing and flapping, ice bobbing in the glass. From the canvas board "Room, Summer". */
+@keyframes summer-glow{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.7;transform:scale(1.05)}}
+.summer-glow{transform-box:fill-box;transform-origin:center;animation:summer-glow 7s ease-in-out infinite}
+/* the flock is drawn twice, a window apart: one of the two is always in the glass */
+@keyframes summer-gulls{from{transform:translateX(0)}to{transform:translateX(1250px)}}
+.summer-gulls{animation:summer-gulls 95s linear infinite}
+@keyframes summer-flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(0.45)}}
+.summer-gull{filter:drop-shadow(0 1.3px 0 rgba(58,42,74,0.8));transform-box:fill-box;transform-origin:50% 100%;animation:summer-flap 0.9s ease-in-out infinite}.summer-gull:nth-child(2n){animation-delay:-0.3s}.summer-gull:nth-child(3n){animation-delay:-0.55s;animation-duration:1.1s}
+@keyframes summer-ice{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-3px) rotate(5deg)}}
+.summer-ice{transform-box:fill-box;transform-origin:center;animation:summer-ice 3.8s ease-in-out infinite}.summer-ice-1{animation-duration:4.6s;animation-delay:-1.3s}.summer-ice-2{animation-duration:5.4s;animation-delay:-2.7s}
+/* the two trees lean a little one way and the other, each in its own time */
+/* the sun's rays turn about its centre, a turn in four minutes: no blur on them, so the turning costs nothing */
+@keyframes summer-spin{to{transform:rotate(360deg)}}
+.summer-rays{transform-origin:0 0;animation:summer-spin 240s linear infinite}
+/* a drop on the glass waits, then runs down and is gone; each of the two in its own time */
+@keyframes summer-run{0%{transform:translateY(0);opacity:0}6%{opacity:1}55%{transform:translateY(0)}92%{transform:translateY(70px);opacity:1}100%{transform:translateY(78px);opacity:0}}
+.summer-run{animation:summer-run 11s ease-in infinite}
+/* the first stars, in the dark top of the sky only: each dims and shrinks a little and comes back, in its own time */
+@keyframes summer-star{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.1;transform:scale(0.65)}}
+.summer-star{transform-box:fill-box;transform-origin:center;animation:summer-star 3.6s ease-in-out infinite}

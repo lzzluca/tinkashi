@@ -1,0 +1,1 @@
+After the content, on lines of their own, write `## Summary` followed by one sentence in the language of the scene saying what happens in it now — who, where, what changes — then `## Changes` followed by one sentence in the language of the instruction and in the first person saying what you did to the text. The book keeps the first, the chat passes the second on to the user.

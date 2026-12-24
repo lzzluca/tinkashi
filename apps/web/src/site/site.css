@@ -1,0 +1,91 @@
+/* The site's home (site/index.html): the Room's tokens, the guide's bar (guide.css), and the canvas's "Site" page. */
+body.site { background: var(--canvas); color: var(--ink); font-size: 16px; line-height: 1.6; padding-top: 64px; overflow-x: hidden; }
+.site a { color: var(--primary); text-decoration: none; }
+.site a:hover { color: var(--primary-hover); }
+.site h1, .site h2, .site h3 { font-family: var(--prose-font); font-weight: 700; margin: 0; }
+.site p { margin: 0; }
+.site-icon { flex-shrink: 0; color: var(--primary); }
+.site-small { font-size: 13px; color: var(--ink-muted); }
+.site .site-name { font-size: 22px; }
+
+/* the buttons: the app in the primary colour, the guide beside it */
+.site-ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.site-ways a { display: inline-block; padding: 13px 24px; border-radius: 10px; border: 1px solid var(--hairline); background: var(--surface); color: var(--ink); font-weight: 600; }
+.site-ways a:hover { color: var(--ink); border-color: var(--ink-muted); }
+.site-ways a.primary { background: var(--primary); border-color: transparent; color: var(--on-primary); }
+.site-ways a.primary:hover { background: var(--primary-hover); color: var(--on-primary); }
+
+/* the hero, Ink sitting on "cosy" */
+.site-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; padding: 120px 24px 0; }
+.site-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--hairline); background: var(--surface); font-size: 13px; color: var(--ink-muted); }
+.site-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+.site-hero h1 { max-width: 980px; font-size: clamp(36px, 5.2vw, 60px); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+.site-perch { position: relative; display: inline-block; }
+.site-ink { position: absolute; left: 50%; bottom: calc(100% - 0.28em); transform: translateX(-46%); width: 126px; height: 90px; pointer-events: none; }
+.site-lede { max-width: 640px; font-size: 19px; color: var(--ink-muted); }
+.site-shot { display: block; width: min(1200px, 100%); height: auto; aspect-ratio: 1600 / 1002; background: #000; margin-top: 40px; border-radius: 16px; border: 1px solid var(--hairline); box-shadow: 0 30px 80px rgb(0 0 0 / 0.5); }
+
+/* the three features */
+.site-section { max-width: 1312px; margin: 0 auto; padding: 128px 24px 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.site-section h2, .site-yours h2 { display: flex; align-items: center; gap: 14px; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.2; }
+.site-section h2 .site-icon, .site-yours h2 .site-icon { width: 32px; height: 32px; }
+.site-sub { max-width: 620px; font-size: 18px; color: var(--ink-muted); }
+.site-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; text-align: left; }
+.site-feature { display: flex; flex-direction: column; border-radius: 16px; border: 1px solid var(--hairline); background: var(--surface); overflow: hidden; }
+.site-feature img { display: block; width: 100%; height: auto; aspect-ratio: 20 / 11; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--hairline); }
+.site-feature div { display: flex; flex-direction: column; gap: 10px; padding: 24px 26px 28px; }
+.site-feature h3 { display: flex; align-items: center; gap: 12px; font-size: 22px; line-height: 1.25; }
+.site-feature p { font-size: 15px; color: var(--ink-muted); }
+.site-feature a { font-size: 15px; font-weight: 600; padding-top: 6px; }
+
+/* your story is yours */
+.site-yours { max-width: 1312px; box-sizing: border-box; margin: 128px auto 0; padding: 56px; border-radius: 20px; border: 1px solid var(--hairline); background: var(--surface); display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.site-yours > div { display: flex; flex-direction: column; gap: 14px; }
+.site-yours > div > p:not(.site-small) { color: var(--ink-muted); }
+.site-yours ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.site-yours li { display: flex; gap: 14px; align-items: flex-start; }
+
+/* the two cards: come in, and your model */
+.site-cards { max-width: 1312px; margin: 0 auto; padding: 128px 24px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.site-card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 40px; border-radius: 16px; border: 1px solid var(--hairline); background: var(--surface); }
+.site-card-first { border-color: var(--primary); }
+.site-eyebrow { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); }
+.site-eyebrow .site-icon { width: 20px; height: 20px; }
+.site-card h3 { font-size: 28px; }
+.site-card > p:not(.site-eyebrow):not(.site-ways) { color: var(--ink-muted); }
+.site-card .site-ways { margin-top: 8px; justify-content: flex-start; }
+.site-card > a { font-size: 15px; font-weight: 600; }
+
+/* the foot */
+.site-foot { margin-top: 128px; padding: 48px max(24px, calc((100vw - 1312px) / 2)); border-top: 1px solid var(--hairline); display: flex; flex-wrap: wrap; gap: 48px 72px; font-size: 14px; }
+.site-foot > div { display: flex; flex-direction: column; gap: 10px; margin-right: auto; max-width: 360px; color: var(--ink-muted); }
+.site-foot .site-name { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 20px; font-family: var(--prose-font); font-weight: 700; }
+.site-foot nav { display: flex; flex-direction: column; gap: 10px; }
+.site-foot nav p { font-weight: 600; }
+.site-foot nav a { color: var(--ink-muted); }
+.site-foot nav a:hover { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .site-features, .site-yours, .site-cards { grid-template-columns: 1fr; }
+  .site-yours { margin: 96px 24px 0; padding: 32px; gap: 32px; }
+  .site-section, .site-cards { padding-top: 96px; }
+  .site-hero { padding-top: 96px; }
+}
+
+/* a page from markdown (site/page.html, src/site/pages.ts): the privacy notice, the terms, the blog */
+.site-text { max-width: 720px; margin: 0 auto; padding: 72px 24px 0; }
+.site-text h1 { font-size: clamp(34px, 4vw, 44px); line-height: 1.15; margin-bottom: 24px; }
+.site-text h2 { font-size: 24px; margin: 40px 0 12px; }
+.site-text p, .site-text ul, .site-text ol { margin: 16px 0; }
+.site-text ul { padding-left: 22px; list-style: disc; }
+.site-text a { text-decoration: underline; }
+.site-text strong { font-weight: 650; }
+.site-text .site-crumb { margin: 0 0 12px; font-size: 14px; color: var(--ink-muted); }
+.site-text .site-crumb a { color: var(--ink-muted); text-decoration: none; }
+.site-text .site-sub { margin-top: -12px; }
+.site-text ol.site-posts { list-style: none; padding: 0; margin: 40px 0 0; display: flex; flex-direction: column; gap: 16px; }
+.site-posts a { display: flex; flex-direction: column; gap: 6px; padding: 24px 26px; border-radius: 14px; border: 1px solid var(--hairline); background: var(--surface); text-decoration: none; }
+.site-posts a:hover { border-color: var(--primary); }
+.site-posts time { font-size: 13px; color: var(--ink-muted); }
+.site-posts .t { font-family: var(--prose-font); font-size: 22px; font-weight: 700; color: var(--ink); }
+.site-posts .d { font-size: 15px; color: var(--ink-muted); }

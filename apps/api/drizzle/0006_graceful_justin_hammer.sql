@@ -1,0 +1,2 @@
+CREATE TYPE "public"."framework" AS ENUM('none', 'three_acts', 'hero_journey', 'save_the_cat', 'save_the_cat_beats');--> statement-breakpoint
+ALTER TABLE "novel_meta" ADD COLUMN "framework" "framework" DEFAULT 'none' NOT NULL;

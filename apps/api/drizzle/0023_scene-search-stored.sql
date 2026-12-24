@@ -1,0 +1,13 @@
+-- The search over a book's scenes read `to_tsvector` of every scene of the book
+-- at every search: about 300 ms on a book of 2.4 MB whatever the words, since
+-- the planner goes by the book and never by the expression index of 0011.
+-- Stored with the row, the same vector is read in about 2 ms (issue #313).
+--
+-- Written by hand: the column is not in `src/db/schema.ts`, on purpose. Drizzle
+-- selects the columns it knows by name, so a scene's row would otherwise carry
+-- its whole vector to every caller and into every API answer. Only the search
+-- reads it, by name (`searchScenesInBook`).
+--
+-- Additive. Adding a stored generated column rewrites the table under a lock:
+-- a moment, at the size `scene` has. The index of 0011 is left in place.
+ALTER TABLE "scene" ADD COLUMN "search" tsvector GENERATED ALWAYS AS (to_tsvector('simple', "title" || ' ' || "content")) STORED;

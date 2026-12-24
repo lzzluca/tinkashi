@@ -1,0 +1,8 @@
+/* The Harbour in Spring: petals falling from the cherry trees. From the canvas board "Harbour, Spring". */
+/* a petal is drawn above the window: with no motion it rests out of sight */
+@keyframes harbour-spring-petal{0%{transform:translate(0,0) rotate(0deg);opacity:0}6%{opacity:1}94%{opacity:1}100%{transform:translate(-110px,940px) rotate(300deg);opacity:0}}
+.harbour-spring-petal{animation:harbour-spring-petal 40s linear infinite}
+/* the three larger petals are nearer: they fall faster */
+.harbour-spring-petal.harbour-spring-near{animation-duration:28s}
+/* the cherry trees' pink on the water twinkles like a lamp's reflection, slower */
+#harbour-spring-treerefl>rect{animation:harbour-glint 4.4s ease-in-out infinite}#harbour-spring-treerefl>rect:nth-child(2n){animation-delay:-2.2s;animation-duration:5.2s}#harbour-spring-treerefl>rect:nth-child(3n){animation-delay:-3.1s}

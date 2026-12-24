@@ -1,0 +1,1 @@
+Decompose the scene you are working on into the scenes it holds — at least two — in the order they happen. Together they must cover exactly what the scene covers: nothing added, nothing dropped. Do not give a category or a beat: they are inherited.
