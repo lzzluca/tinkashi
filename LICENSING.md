@@ -4,6 +4,10 @@ Tinkashi's code is under the Sustainable Use License: [LICENSE.md](LICENSE.md) i
 
 ## What you write is yours
 
-The licence covers the code, not what you write with it. What you write with Tinkashi, and what Ink writes for you, belongs to you: publish it, sell it, adapt it, with no fee and no credit owed, on tinkashi.com or on your own instance.
+The licence covers the code, not what you write with it. You retain all rights you have in your own writing, and Tinkashi claims no rights in what Ink writes for you.
+
+You are free to publish, sell or adapt what you write and what Ink writes for you, with no royalties or attribution owed to Tinkashi, whether you use tinkashi.com or your own instance.
+
+Copyright protection for AI-generated content depends on applicable law and the extent of human creative contribution.
 
 Interested in commercial licensing, managed hosting, integrations, partnerships, or building something together? I'd love to hear from you: licensing@tinkashi.com

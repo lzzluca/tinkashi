@@ -27,6 +27,8 @@ The app (`apps/web`), its API (`apps/api`) and what they share (`packages/shared
 
 Source available under the [Sustainable Use License](LICENSE.md), not open source. What you write with Tinkashi is yours: [LICENSING.md](LICENSING.md) says so, and what the licence allows.
 
+Interested in commercial licensing, managed hosting, integrations, partnerships, or building something together? I'd love to hear from you: licensing@tinkashi.com
+
 ## Contributing
 
 Pull requests are welcome. On your first one, the CLA assistant asks you to sign the [Contributor License Agreement](CLA.md): you keep the copyright of what you contribute, and Tinkashi may use it under any licence. For a bigger change, open a discussion first. [CONTRIBUTING.md](CONTRIBUTING.md) has the rest: how to run Tinkashi on your computer, and what happens to a pull request.

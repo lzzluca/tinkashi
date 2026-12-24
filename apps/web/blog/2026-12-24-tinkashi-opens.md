@@ -8,4 +8,6 @@ A new account starts on a free trial, with nothing to set up. When the trial is 
 
 This is a test version, and what you tell us shapes it. Tell us what you expected and didn't find: [feedback@tinkashi.com](mailto:feedback@tinkashi.com).
 
+Tinkashi's code is public from today, source available under the Sustainable Use License. You can host it yourself: the [guide](/guide/self-host/) says how.
+
 [Start writing](https://app.tinkashi.com/), or [take a look around the guide](/guide/).
